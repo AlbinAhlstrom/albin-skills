@@ -1,0 +1,5 @@
+{
+  "name": "code",
+  "description": "Shared way of working in code, and a guard against repeated shell mistakes",
+  "author": { "name": "Albin Ahlstrom" }
+}
