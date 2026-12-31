@@ -1,0 +1,11 @@
+{
+  "name": "albin-skills",
+  "description": "How Claude works for Albin: one plugin per area",
+  "owner": { "name": "Albin Ahlstrom" },
+  "plugins": [
+    { "name": "core", "source": "./plugins/core", "description": "The improvement loop, lessons log and sparring mode" },
+    { "name": "mtg", "source": "./plugins/mtg", "description": "Magic: cards, decks, simulation, buying, tournament data" },
+    { "name": "personal", "source": "./plugins/personal", "description": "Writing, invoices, shopping" },
+    { "name": "code", "source": "./plugins/code", "description": "Shared way of working in code, and a guard against repeated shell mistakes" }
+  ]
+}
