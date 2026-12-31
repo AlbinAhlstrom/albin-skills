@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Checks the repo before every push. Exit code 1 means: do not push.
 
+  check.py          check the files
+  check.py --push   check the files and every commit that would be sent, then push to main. Always push this way.
+
 The limits keep the system small: names and descriptions are loaded into every chat, a SKILL.md only when it is used.
 """
 import datetime
@@ -161,8 +164,37 @@ def check_commands():
         notes.append("  claude is not installed here, so Anthropic's validator was not run")
 
 
-for check in (check_manifests, check_skills, check_lessons, check_files, check_commands):
+def git(*args):
+    return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True, encoding="utf-8")
+
+
+def check_history():
+    """A push sends every commit, not just the files as they are now. Lesson old-history-pushed."""
+    if git("status", "--porcelain").stdout.strip():
+        errors.append("Commit first: what was checked here is not what would be pushed")
+    git("fetch", "-q", "origin")
+    known = git("rev-parse", "-q", "--verify", "origin/main").returncode == 0
+    public = set(git("ls-tree", "-r", "--name-only", "origin/main").stdout.splitlines()) if known else set()
+    now = set(git("ls-tree", "-r", "--name-only", "HEAD").stdout.splitlines())
+    for commit in git("rev-list", "HEAD", *(["^origin/main"] if known else [])).stdout.split():
+        gone = set(git("ls-tree", "-r", "--name-only", commit).stdout.splitlines()) - now - public
+        if gone:
+            errors.append(f"Commit {commit[:7]} holds files that were removed later: {', '.join(sorted(gone)[:4])}. "
+                          "They would be readable forever. Rebuild the commits without them")
+        diff = git("show", "--format=", commit, "--", ".", ":!*/playrate.json", ":!tests").stdout
+        added = git("log", "-1", "--format=%B", commit).stdout + "\n".join(l for l in diff.splitlines() if l.startswith("+"))
+        for what, pattern in PRIVATE.items():
+            if re.search(pattern, added):
+                errors.append(f"Commit {commit[:7]} looks like it holds a {what}")
+
+
+checks = [check_manifests, check_skills, check_lessons, check_files, check_commands]
+for check in checks + ([check_history] if "--push" in sys.argv[1:] else []):
     check()
 print("\n".join(notes))
 print("\n".join("ERROR " + e for e in errors) if errors else "All checks passed")
+if "--push" in sys.argv[1:] and not errors:
+    pushed = git("push", "origin", "HEAD:main")
+    print("Pushed " + git("log", "-1", "--format=%h %s").stdout.strip() if pushed.returncode == 0 else pushed.stderr)
+    sys.exit(pushed.returncode)
 sys.exit(bool(errors))

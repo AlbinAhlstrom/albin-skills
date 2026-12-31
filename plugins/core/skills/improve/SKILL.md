@@ -52,8 +52,8 @@ New skill: a folder with a `SKILL.md`, and phrases in `tests/triggers.md`. New a
 2. Edit. Replace before you add. A mistake: raise `Seen`, or add a new entry.
 3. Test what can be tested: run a changed script on a real case, once. More runs only if the result is unclear. Compare with the old version when the claim is "better" or "faster". Judgment calls need no test, but say "untested" in the commit.
 4. `python3 scripts/check.py` must pass. A guard marked `stops` needs a test that names the lesson.
-5. One change per commit. Subject `<skill>: <what changed>`, body: his words or what you saw, then the cause.
-6. Push to `main`. Without access, propose the edit as a skill card and say that it is not permanent until he saves it.
+5. One change per commit. Subject `<skill>: <what changed>`, body: what was said or seen, then the cause.
+6. Push with `python3 scripts/check.py --push`, never `git push`: it also checks every commit that would become public. Without access, propose the edit as a skill card and say that it is not permanent until he saves it.
 
 Report one line: what changed, where, and that "ångra" reverts it (`git revert`, push).
 

@@ -98,3 +98,9 @@ Last review, Code: never
 - What: drafts that sold, explained or asked too much.
 - Fix: `writing`
 - Guard: none, because it is a matter of tone. His corrections are in the skill as examples.
+
+## old-history-pushed
+- Seen: 1 (this repo, 31 Dec 2026)
+- What: text was removed from the files, but an earlier commit still held it and went out with the first push.
+- Fix: `improve`, push through the check script
+- Guard: stops, scripts/check.py

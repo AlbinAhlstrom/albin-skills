@@ -43,6 +43,6 @@ Short facts about me, and rules for every chat, are in Claude's own memory.
 
 - A rule lives in one place. English names, my own words as triggers.
 - What only makes up for a weakness in today's model goes under `## Workaround` in its skill, so it can be tested and deleted when a new model comes. `python3 scripts/check.py` lists where they are.
-- `python3 scripts/check.py` passes before every push.
+- Push with `python3 scripts/check.py --push`. It checks the files and every commit that would be sent.
 - The repo is public. Nothing about other people, my work, health or money. Git keeps it forever.
 - No `version` in `plugin.json`: then every push counts as an update.
